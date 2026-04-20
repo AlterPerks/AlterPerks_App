@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alterperks.com/sitemap.xml

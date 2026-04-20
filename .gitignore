@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+android/
+ios/
+
+# Google / OAuth credentials (must NOT be committed)
+google-services.json
+GoogleService-Info.plist
+google-play-key.json
+
+# Env
+.env.local
+.env.*.local
+
+# macOS / Windows / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# EAS / build caches
+.easignore
+.tamagui/
