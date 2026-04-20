@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { View, ActivityIndicator } from 'react-native';
 import { configureGoogleSignIn } from '@/services/auth';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
+import { useProfile } from '@/hooks/useProfile';
 import '../global.css';
 
 const queryClient = new QueryClient({
@@ -20,6 +21,7 @@ const queryClient = new QueryClient({
 
 function AuthGate({ children }: { children: React.ReactNode }) {
   const { session, loading } = useAuth();
+  const { data: profile, isPending: profilePending } = useProfile();
   const segments = useSegments();
   const router = useRouter();
 
@@ -27,13 +29,25 @@ function AuthGate({ children }: { children: React.ReactNode }) {
     if (loading) return;
     const first = segments[0] as string | undefined;
     const inAuthGroup = first === '(auth)';
+    const inOnboardingGroup = first === '(onboarding)';
 
     if (!session && !inAuthGroup) {
       router.replace('/welcome');
-    } else if (session && inAuthGroup) {
+      return;
+    }
+    if (session && inAuthGroup) {
+      router.replace('/(tabs)');
+      return;
+    }
+    // Only evaluate onboarding once the profile query has resolved.
+    if (session && !profilePending && profile && !profile.onboarding_completed_at && !inOnboardingGroup) {
+      router.replace('/(onboarding)/welcome');
+      return;
+    }
+    if (session && profile?.onboarding_completed_at && inOnboardingGroup) {
       router.replace('/(tabs)');
     }
-  }, [session, loading, segments, router]);
+  }, [session, loading, segments, router, profile, profilePending]);
 
   if (loading) {
     return (
@@ -62,6 +76,7 @@ export default function RootLayout() {
               <StatusBar style="auto" />
               <Stack screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="(auth)" />
+                <Stack.Screen name="(onboarding)" />
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="(stack)" />
               </Stack>

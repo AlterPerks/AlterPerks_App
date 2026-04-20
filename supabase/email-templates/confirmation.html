@@ -1,0 +1,15 @@
+<h1 style="margin:0 0 12px 0; font-size:24px; font-weight:800; color:#1D1D1B;">Welcome aboard{{ if .Data.name }}, {{ .Data.name }}{{ end }}</h1>
+<p style="margin:0 0 16px 0;">You're one click away from earning perks every time you travel off-peak on the tube. Tap the button below to confirm your email and unlock your account.</p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:24px 0;">
+  <tr><td style="border-radius:14px; background:#00A54F;">
+    <a href="{{ .ConfirmationURL }}" style="display:inline-block; padding:14px 28px; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:15px; border-radius:14px;">Confirm my email</a>
+  </td></tr>
+</table>
+
+<p style="margin:20px 0 8px 0; color:#4B4B4A; font-size:14px;">Or paste this link into your browser:</p>
+<p style="margin:0 0 20px 0; font-size:13px; word-break:break-all;"><a href="{{ .ConfirmationURL }}" style="color:#00A54F;">{{ .ConfirmationURL }}</a></p>
+
+<p style="margin:0 0 8px 0; padding:12px 16px; background:#E6F7EE; border-radius:12px; color:#1D1D1B; font-size:14px;">
+  <strong>Pro tip:</strong> commute just 30 minutes later and you start earning perks redeemable at Costa, Pret, Greggs, PureGym and more.
+</p>

@@ -2,6 +2,8 @@
 // (see src/services/supabase.ts); generate a proper Database type via
 // `npx supabase gen types typescript --project-id uckraonkskrycjrassfg`.
 
+export type Tier = 'bronze' | 'silver' | 'gold' | 'platinum' | 'diamond';
+
 export interface Profile {
   id: string;
   name: string;
@@ -12,6 +14,9 @@ export interface Profile {
   current_streak: number;
   longest_streak: number;
   total_co2_saved: number;
+  tier: Tier;
+  tier_progress_points: number;
+  onboarding_completed_at: string | null;
   notification_preferences: {
     journey_reminders: boolean;
     streak_alerts: boolean;
@@ -22,6 +27,31 @@ export interface Profile {
   default_destination_station_id: string | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface TierThreshold {
+  tier: Tier;
+  min_points: number;
+  label: string;
+  color_hex: string;
+}
+
+export interface LeaderboardRow {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+  tier: Tier;
+  total_points: number;
+  current_streak: number;
+  total_co2_saved: number;
+}
+
+export interface LeaderboardWeeklyRow {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+  tier: Tier;
+  points_this_week: number;
 }
 
 export interface Station {

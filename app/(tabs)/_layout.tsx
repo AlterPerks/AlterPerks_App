@@ -1,5 +1,5 @@
 import { Tabs } from 'expo-router';
-import { Home, TrendingUp, Gift, User } from 'lucide-react-native';
+import { Home, TrendingUp, Gift, User, BarChart3 } from 'lucide-react-native';
 
 export default function TabsLayout() {
   return (
@@ -29,6 +29,13 @@ export default function TabsLayout() {
         options={{
           title: 'Crowding',
           tabBarIcon: ({ color, size }) => <TrendingUp color={color} size={size} />,
+        }}
+      />
+      <Tabs.Screen
+        name="impact"
+        options={{
+          title: 'Impact',
+          tabBarIcon: ({ color, size }) => <BarChart3 color={color} size={size} />,
         }}
       />
       <Tabs.Screen
